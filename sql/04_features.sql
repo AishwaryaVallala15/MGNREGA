@@ -1,18 +1,6 @@
 -- =====================================================================
 -- STEP 4 : BUILD THE "CLUES" (FEATURES)  (STAGING -> FEATURES)
 -- =====================================================================
--- WHAT: turn clean numbers into clues a model can use, e.g.
---       "demand this month compared with normal", "rain deficit in the
---       last 3 months", "groundwater deeper than usual".
--- WHY : a raw number like "45,000 households" means nothing on its own:
---       in a big district in May it is normal, in a small district in
---       September it is a crisis. Clues are always "compared with what
---       is normal for this district at this time of year".
---
--- RULE AGAINST CHEATING (data leakage): every clue for month t uses
--- only information available by the end of month t. The thing we
--- predict is month t+1.
--- =====================================================================
 USE DATABASE MGNREGA_EWS_FINAL;
 USE WAREHOUSE EWS_FINAL_WH;
 
@@ -34,11 +22,6 @@ USE WAREHOUSE EWS_FINAL_WH;
 --   (d) ROBUST Z-SCORE = (actual - normal) / wobble
 --       z = 0  : exactly normal
 --       z = 2  : far above normal -> "UNUSUALLY HIGH"
---
--- Why not compare only with the same month in earlier years (the
--- other pipeline's method)? With 2-5 earlier values the wobble is
--- often tiny, so normal rises got z-scores up to 92 and 14 % of all
--- months were called "unusual". Pooling 48 months fixes that.
 -- =====================================================================
 CREATE OR REPLACE TABLE FEATURES.MGNREGA_BASELINE AS
 WITH cfg AS (SELECT * FROM CORE.PIPELINE_CONFIG),
