@@ -3,10 +3,8 @@
 -- =====================================================================--
 -- The 4 original sources:
 --   1. MGNREGA   : households demanding work, per district per month
---                  (Ministry of Rural Development MIS), Apr 2020 - Mar 2026
 --   2. Rainfall  : monthly rainfall + IMD normal, per district
---   3. Groundwater: depth to water in each observation well (State
---                  Groundwater Dept), one row per well per reading
+--   3. Groundwater: depth to water in each observation well 
 --   4. Agriculture: (a) weekly "Season & Crop Coverage" reports of the
 --                  Telangana Agriculture Dept = area sown vs normal,
 --                  (b) DES (Ministry of Agriculture) yearly crop areas
