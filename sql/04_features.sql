@@ -13,8 +13,6 @@ USE WAREHOUSE EWS_FINAL_WH;
 --       (both = doubled), so big and small districts are judged fairly.
 --   (b) NORMAL level = the MEDIAN log-demand of that district in that
 --       calendar month (e.g. Nalgonda in May) over the training years
---       Apr 2020 - Mar 2024. Median, not average, so one crazy year
---       (COVID 2020) cannot drag "normal" up.
 --   (c) NORMAL WOBBLE (spread) = how far a district usually moves away
 --       from its normal: robust MAD = 1.4826 x median(|actual - normal|),
 --       pooled over ALL ~48 training months of the district (so it is
@@ -248,20 +246,7 @@ FROM t;
 
 -- =====================================================================
 -- 4.6 Sowing progress each month -> FEATURES.AGRI_SOWING
--- ---------------------------------------------------------------------
--- From the weekly reports: is sowing ahead of or behind normal?
--- Less sowing = less farm work = more people may ask for MGNREGA work.
---
--- "AS-OF" RULE (no future information):
---   for month t, use the LATEST report dated on or before the last day
---   of month t, and at most 100 days old. Between seasons, the last
---   report of the season is carried forward (that is what an officer
---   would know), but never for more than 100 days, and never a report
---   from a different year.
--- All clues are ratios: 1.0 = normal, 0.8 = 20 % behind normal.
--- A ratio is left empty when the normal is tiny (start of a season),
--- because dividing by almost zero gives meaningless numbers.
--- =====================================================================
+-- --------------------------------------------------------------------
 CREATE OR REPLACE TABLE FEATURES.AGRI_SOWING AS
 WITH cfg AS (SELECT * FROM CORE.PIPELINE_CONFIG),
 months AS (
