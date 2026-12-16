@@ -1,15 +1,6 @@
 -- =====================================================================
 -- STEP 5 : THE FINAL MODEL TABLE -> ML.TRAINING_SET
 -- =====================================================================
--- WHAT: join all clues into ONE table.
---   One row = one district at the end of one month (feature_month).
---   The question each row answers:
---     "Knowing everything up to the end of this month, will NEXT month
---      (target_month) have unusually high MGNREGA demand?"
---     target_unusual_next = 1 (yes) / 0 (no)
---   This is what makes it an EARLY WARNING: the answer is about the
---   future month, and only past/current information is used.
---
 -- SPLIT BY TIME (never random):
 --   TRAIN : predicted months Apr 2020 - Mar 2024 (FY 2020-21 .. 2023-24)
 --   VALID : predicted months Apr 2024 - Mar 2025 (FY 2024-25)
@@ -17,11 +8,6 @@
 --   A random split would let the model learn from 2025 and be tested
 --   on 2023 - that is "seeing the future", so results would look
 --   better than they really are.
---
--- IMPORTANT: Colab uses EVERY column except district_name,
--- feature_month, target_month, split and the target as a clue. So
--- this table must contain only clues; helper numbers (actual next-month
--- demand etc.) go to a separate table ML.TARGET_DETAILS.
 -- =====================================================================
 USE DATABASE MGNREGA_EWS_FINAL;
 USE WAREHOUSE EWS_FINAL_WH;
