@@ -1,17 +1,6 @@
 -- =====================================================================
 -- STEP 2 : REFERENCE TABLES (small tables we type in ourselves)
 -- =====================================================================
--- WHAT: 4 small "look-up" tables that the cleaning steps use:
---   2.1 DIM_DISTRICT       the official list of 32 rural districts
---   2.2 DISTRICT_ALIAS     every spelling found in the files -> official name
---   2.3 PIPELINE_CONFIG    all dates and thresholds in ONE place
---   2.4 AGRI_REPORT_FIXES  errors we found in individual agriculture reports
--- WHY : the 4 government files were made by different departments, so
---       the same district is spelled differently (e.g. "Jangoan",
---       "JANGAON", "Jangaon"). If names don't match, joins silently lose
---       rows. Keeping fixes in tables (not hidden inside code) makes every
---       correction visible and easy to explain.
--- =====================================================================
 USE DATABASE MGNREGA_EWS_FINAL;
 USE WAREHOUSE EWS_FINAL_WH;
 
@@ -77,12 +66,6 @@ INSERT INTO CORE.DISTRICT_ALIAS (alias_upper, district_name, note) VALUES
 -- ---------------------------------------------------------------------
 -- 2.3 Settings (one row). Every date and threshold lives here, so a
 --     change is made once and the whole pipeline follows.
---
---   baseline_start / baseline_end : the months used to learn what is
---       "normal" demand. ONLY the training years (Apr 2020 - Mar 2024),
---       so the 2024-25 and 2025-26 test years never influence "normal".
---   valid_start : first predicted month of the validation year 2024-25
---   test_start  : first predicted month of the final test year 2025-26
 --   unusual_z_threshold : a month is "unusually high" when its robust
 --       z-score is above 2 (= far above what is normal for that district
 --       and month; about 1 in 20 months).
