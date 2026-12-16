@@ -49,14 +49,6 @@ CREATE OR REPLACE TABLE RAW.RAW_AGRI (
   report_date VARCHAR, district_name VARCHAR, district_name_in_source VARCHAR,
   crop VARCHAR, measure VARCHAR, value VARCHAR, unit VARCHAR, source_file VARCHAR
 );
-
--- ---------------------------------------------------------------------
--- 1.2 Copy the uploaded files into the tables
---   PATTERN picks a file by a word in its name.
---   ON_ERROR = 'ABORT_STATEMENT' : stop if any row cannot be read
---                                  (so no row is ever silently skipped)
---   FORCE = TRUE : allows re-running this file safely (tables were just
---                  recreated empty, so data is never loaded twice)
 -- ---------------------------------------------------------------------
 COPY INTO RAW.RAW_MGNREGA FROM @RAW.UPLOAD_STAGE
   PATTERN = '.*MGNREGA_Integrated.*[.]csv([.]gz)?'
@@ -73,11 +65,6 @@ COPY INTO RAW.RAW_GROUNDWATER FROM @RAW.UPLOAD_STAGE
 COPY INTO RAW.RAW_AGRI FROM @RAW.UPLOAD_STAGE
   PATTERN = '.*Agriculture_ORIGINAL.*[.]csv([.]gz)?'
   FILE_FORMAT = (FORMAT_NAME = 'RAW.CSV_FMT') ON_ERROR = 'ABORT_STATEMENT' FORCE = TRUE;
-
--- ---------------------------------------------------------------------
--- 1.3 Check: did every row arrive?
---   Expected: MGNREGA 2,304 | Rainfall 2,574 | Groundwater 105,581 | Agriculture 329,246
---   (2,304 = 32 districts x 72 months)
 -- ---------------------------------------------------------------------
 SELECT 'RAW_MGNREGA' AS table_name, COUNT(*) AS rows_loaded, 2304 AS rows_expected FROM RAW.RAW_MGNREGA
 UNION ALL SELECT 'RAW_RAINFALL',    COUNT(*), 2574   FROM RAW.RAW_RAINFALL
