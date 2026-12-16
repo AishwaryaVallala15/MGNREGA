@@ -1,11 +1,6 @@
 -- =====================================================================
 -- STEP 1 : LOAD THE 4 ORIGINAL FILES INTO RAW TABLES
--- =====================================================================
--- WHAT: copy each uploaded CSV into its own table, exactly as it is.
--- WHY : we never edit original data. Every column is loaded as TEXT
---       (VARCHAR), so nothing is lost or silently converted. Cleaning
---       happens later in STEP 3, where every change is visible.
---
+-- =====================================================================--
 -- The 4 original sources:
 --   1. MGNREGA   : households demanding work, per district per month
 --                  (Ministry of Rural Development MIS), Apr 2020 - Mar 2026
@@ -18,10 +13,6 @@
 -- =====================================================================
 USE DATABASE MGNREGA_EWS_FINAL;
 USE WAREHOUSE EWS_FINAL_WH;
-
--- ---------------------------------------------------------------------
--- 1.1 Empty RAW tables, one column per CSV column (all text)
--- ---------------------------------------------------------------------
 
 -- MGNREGA file (18 columns)
 CREATE OR REPLACE TABLE RAW.RAW_MGNREGA (
