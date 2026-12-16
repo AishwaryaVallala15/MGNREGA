@@ -64,13 +64,7 @@ INSERT INTO CORE.DISTRICT_ALIAS (alias_upper, district_name, note) VALUES
   ('YADADRI',                 'Yadadri Bhuvanagiri',      'groundwater short name');
 
 -- ---------------------------------------------------------------------
--- 2.3 Settings (one row). 
---   unusual_z_threshold : a month is "unusually high" when its robust
---       z-score is above 2 
---   min_spread  : smallest allowed "normal wobble" (on the log scale),
---   rain_pct_cap : rainfall % above normal is capped at +300 %.
---   agri_max_age_days : a weekly crop report older than this is too old
---       to describe the current month, so it is not used.
+-- 2.3 Settings (one row)
 -- ---------------------------------------------------------------------
 CREATE OR REPLACE TABLE CORE.PIPELINE_CONFIG (
   baseline_start      DATE,
