@@ -1,13 +1,6 @@
 -- =====================================================================
 -- STEP 3 : CLEAN EACH FILE  (RAW -> STAGING)
 -- =====================================================================
--- WHAT: make one clean table per source: official district names,
---       real dates, real numbers, problems fixed.
--- WHY : a model learns from whatever it is given. Wrong dates, wrong
---       names or fake zeros would teach it wrong patterns.
---       Every fix below has a number (FIX-1, FIX-2 ...) so it can be
---       quoted in the dissertation.
--- =====================================================================
 USE DATABASE MGNREGA_EWS_FINAL;
 USE WAREHOUSE EWS_FINAL_WH;
 
@@ -18,10 +11,7 @@ USE WAREHOUSE EWS_FINAL_WH;
 --          2020-21 .. 2024-25 : 1 = April, 10 = January (financial-year order)
 --          2025-26            : 1 = January              (calendar order)
 --        Using month_num would shift every month by 3 (April would
---        become January). This was the bug in the other pipeline.
---        -> month_num is IGNORED. The month comes from the month NAME,
---           and the year from the financial year:
---           Apr-Dec belong to the first year of "2023-24", Jan-Mar to the second.
+--        become January).
 -- FIX-2  Medchal reports 0 for demand, work AND person-days from June
 --        2025 on (10 months). Zero demand in a whole district is not
 --        believable: it means "not reported". -> set to NULL (missing).
