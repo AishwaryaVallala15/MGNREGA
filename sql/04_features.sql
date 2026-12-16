@@ -8,18 +8,11 @@ USE WAREHOUSE EWS_FINAL_WH;
 -- 4.1 What is NORMAL demand? -> FEATURES.MGNREGA_BASELINE
 -- ---------------------------------------------------------------------
 -- Idea in plain words:
---   (a) Work on a LOG scale: log(1 + households). On a log scale a rise
---       from 10,000 to 20,000 counts the same as 1,000 to 2,000
---       (both = doubled), so big and small districts are judged fairly.
---   (b) NORMAL level = the MEDIAN log-demand of that district in that
---       calendar month (e.g. Nalgonda in May) over the training years
---   (c) NORMAL WOBBLE (spread) = how far a district usually moves away
---       from its normal: robust MAD = 1.4826 x median(|actual - normal|),
---       pooled over ALL ~48 training months of the district (so it is
---       stable), with a minimum of 0.05 (so it can never be ~0).
---   (d) ROBUST Z-SCORE = (actual - normal) / wobble
---       z = 0  : exactly normal
---       z = 2  : far above normal -> "UNUSUALLY HIGH"
+--converted household demand into a log scale for fair comparison across districts.
+- Calculated normal demand using the historical median for each district and calendar month.
+- Used MAD to measure the usual variation in demand.
+- Calculated the Robust Z-score by comparing actual demand with normal demand.
+- Classified demand as unusual when the Robust Z-score exceeded 2.0.
 -- =====================================================================
 CREATE OR REPLACE TABLE FEATURES.MGNREGA_BASELINE AS
 WITH cfg AS (SELECT * FROM CORE.PIPELINE_CONFIG),
