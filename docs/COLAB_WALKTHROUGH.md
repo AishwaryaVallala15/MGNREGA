@@ -25,8 +25,6 @@ This document follows the current notebook's 45 cells. It describes the work in 
 | 39 | Build and apply preprocessing pipeline | Impute missing values, scale numerical variables and encode season |
 | 40 | Verify chronological order of splits | Ensure historical data precedes future evaluation data |
 | 41–43 | Explore rolling time-based validation windows and monthly unusual-case distribution | Understand how rare positive cases affect validation |
-| 44 | Investigate potentially leakage-sensitive features | Check that inputs are available at prediction time |
-| 45 | Blank / no substantive code | No completed modelling step in this cell |
 
 ## Important notebook findings
 
