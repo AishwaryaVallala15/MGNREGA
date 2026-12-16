@@ -13,11 +13,8 @@ USE WAREHOUSE EWS_FINAL_WH;
 --        Using month_num would shift every month by 3 (April would
 --        become January).
 -- FIX-2  Medchal reports 0 for demand, work AND person-days from June
---        2025 on (10 months). Zero demand in a whole district is not
---        believable: it means "not reported". -> set to NULL (missing).
--- FIX-3  District names go through the alias list (all already match).
--- Only households_demanding_work is used: it is the one column whose
--- meaning stays the same in all 6 years.
+--        2025 on (10 months). 
+-- FIX-3  District names go through the alias list
 -- =====================================================================
 CREATE OR REPLACE TABLE STAGING.STG_MGNREGA AS
 WITH src AS (
@@ -80,8 +77,6 @@ WHERE d.has_mgnrega = TRUE;
 -- =====================================================================
 -- 3.3 GROUNDWATER  ->  STAGING.STG_GW_READING   (one row per well per month)
 -- ---------------------------------------------------------------------
--- Value = depth to water in metres below ground.
---         BIGGER number = water is deeper = drier.
 -- FIX-7  38 different district spellings (capitals, short names) -> official.
 -- FIX-8  Latitude and longitude are swapped in about 27,000 rows.
 --        Telangana is at latitude 15.8-19.9 and longitude 77.2-81.3,
@@ -124,9 +119,7 @@ FROM fixed;
 
 -- =====================================================================
 -- 3.4 AGRICULTURE (DES yearly)  ->  STAGING.STG_AGRI_DES
--- ---------------------------------------------------------------------
--- DES = Directorate of Economics & Statistics, Ministry of Agriculture.
--- Official crop AREA per district, crop and year (2020-21 .. 2022-23).
+-- --------------------------------------------------------------------
 -- FIX-11 DES area is in HECTARES, the weekly reports use ACRES
 --        -> converted (1 hectare = 2.47105 acres) so both use one unit.
 -- Only "area" is used (production / yield units differ per crop).
@@ -147,9 +140,6 @@ WHERE r.source = 'DES_MoAFW_APY_official_estimate'
 -- =====================================================================
 -- 3.5 AGRICULTURE (weekly reports)  ->  STAGING.STG_AGRI_WEEKLY
 -- ---------------------------------------------------------------------
--- Telangana Agriculture Dept "Season & Crop Coverage" report, every week
--- of each sowing season: how many acres are sown so far, compared with
--- the normal for this date and with last year.
 -- FIX-12 Apply the 10 report corrections from CORE.AGRI_REPORT_FIXES
 --        (wrong/blank dates, a blank season, one duplicate report).
 -- FIX-13 Rows named 'SUBTOTAL_GROUP_COL...' are unnamed group totals
