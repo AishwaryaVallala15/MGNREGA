@@ -64,16 +64,11 @@ INSERT INTO CORE.DISTRICT_ALIAS (alias_upper, district_name, note) VALUES
   ('YADADRI',                 'Yadadri Bhuvanagiri',      'groundwater short name');
 
 -- ---------------------------------------------------------------------
--- 2.3 Settings (one row). Every date and threshold lives here, so a
---     change is made once and the whole pipeline follows.
+-- 2.3 Settings (one row). 
 --   unusual_z_threshold : a month is "unusually high" when its robust
---       z-score is above 2 (= far above what is normal for that district
---       and month; about 1 in 20 months).
+--       z-score is above 2 
 --   min_spread  : smallest allowed "normal wobble" (on the log scale),
---       so a district that hardly ever changes cannot make tiny rises
---       look huge (this is exactly what broke the other pipeline).
---   rain_pct_cap : rainfall % above normal is capped at +300 %, because
---       in dry months the normal is 1-2 mm and the % explodes (+2,825 %).
+--   rain_pct_cap : rainfall % above normal is capped at +300 %.
 --   agri_max_age_days : a weekly crop report older than this is too old
 --       to describe the current month, so it is not used.
 -- ---------------------------------------------------------------------
@@ -93,15 +88,6 @@ INSERT INTO CORE.PIPELINE_CONFIG VALUES
 
 -- ---------------------------------------------------------------------
 -- 2.4 Agriculture report corrections
---   The weekly crop reports were read from 268 PDF files. Checking them
---   one by one (each report must fit between the week before and after,
---   and sown area only grows during a season) showed 10 faulty reports.
---   Each report is identified by the number at the start of its PDF
---   file name, e.g. raw/weekly_reports/1105_Yasangi_...pdf -> 1105.
---
---   action = 'REDATE' : wrong or missing date -> use new_report_date
---   action = 'SEASON' : missing season        -> use new_season
---   action = 'DROP'   : exact duplicate of another week -> remove
 -- ---------------------------------------------------------------------
 CREATE OR REPLACE TABLE CORE.AGRI_REPORT_FIXES (
   file_number     INTEGER,
