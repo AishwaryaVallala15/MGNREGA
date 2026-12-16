@@ -7,7 +7,6 @@ USE WAREHOUSE EWS_FINAL_WH;
 -- =====================================================================
 -- 4.1 What is NORMAL demand? -> FEATURES.MGNREGA_BASELINE
 -- ---------------------------------------------------------------------
--- Idea in plain words:
 --converted household demand into a log scale for fair comparison across districts.
 - Calculated normal demand using the historical median for each district and calendar month.
 - Used MAD to measure the usual variation in demand.
