@@ -1,14 +1,6 @@
 -- =====================================================================
 -- STEP 6 : AUTOMATIC QUALITY CHECKS -> ML.DQ_REPORT
 -- =====================================================================
--- WHAT: about 40 yes/no tests on every stage of the pipeline.
---   PASS = the number is exactly what it must be
---   FAIL = something is wrong; the check name says what
---   INFO = just a count we report (no right/wrong value)
--- WHY : proves the data is correct instead of just saying so. A
---       screenshot of this table goes into the dissertation's
---       "Data quality" section.
--- =====================================================================
 USE DATABASE MGNREGA_EWS_FINAL;
 USE WAREHOUSE EWS_FINAL_WH;
 
